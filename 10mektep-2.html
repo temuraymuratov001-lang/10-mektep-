@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>10-Mektep | Xo'jayli tumani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f0f4ff;--white:#fff;--navy:#0a1f5c;--navy2:#112277;
+  --blue:#1a56db;--sky:#38bdf8;--gold:#f59e0b;--green:#10b981;
+  --red:#ef4444;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+  --shadow:0 4px 24px rgba(10,31,92,.10);--shadow-lg:0 12px 48px rgba(10,31,92,.16);
+  --fh:'Playfair Display',serif;--fb:'Nunito',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+
+/* TOPBAR */
+.topbar{background:var(--navy);color:rgba(255,255,255,.7);font-size:.78rem;padding:7px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+.topbar-l{display:flex;gap:18px;flex-wrap:wrap;}
+.topbar a{color:rgba(255,255,255,.6);text-decoration:none;font-size:1rem;transition:color .2s;}
+.topbar a:hover{color:#fff;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 20px rgba(10,31,92,.10);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;}
+.logo-w{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-em{width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;font-family:var(--fh);box-shadow:0 4px 12px rgba(26,86,219,.3);flex-shrink:0;}
+.logo-name{font-family:var(--fh);font-size:1.05rem;font-weight:800;color:var(--navy);line-height:1.1;}
+.logo-sub{font-size:.68rem;color:var(--muted);font-weight:600;}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.83rem;font-weight:700;padding:7px 12px;border-radius:8px;transition:.2s;white-space:nowrap;}
+.nav-links a:hover{background:var(--bg);color:var(--blue);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+.burger span{display:block;width:24px;height:2.5px;background:var(--navy);border-radius:2px;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 45%,#1a3a8f 70%,var(--blue) 100%);padding:80px 5% 70px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='20' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:70px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;max-width:1100px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.76rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 15px;border-radius:50px;margin-bottom:18px;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{font-family:var(--fh);font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:14px;letter-spacing:-.5px;}
+.hero h1 span{color:var(--gold);}
+.hero p{color:rgba(255,255,255,.75);font-size:.95rem;line-height:1.7;max-width:500px;margin-bottom:28px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-hp{background:var(--gold);color:var(--navy);font-weight:800;font-size:.9rem;padding:12px 26px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(245,158,11,.4);}
+.btn-hp:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.5);}
+.btn-hs{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3);font-weight:700;font-size:.9rem;padding:12px 26px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:.2s;}
+.btn-hs:hover{background:rgba(255,255,255,.2);}
+.hero-stats{display:flex;flex-direction:column;gap:10px;}
+.hstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);border-radius:13px;padding:14px 18px;text-align:center;min-width:115px;}
+.hstat-n{font-family:var(--fh);font-size:1.7rem;font-weight:800;color:#fff;}
+.hstat-l{font-size:.68rem;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.5px;margin-top:2px;}
+
+/* SECTIONS */
+section{padding:65px 5%;}
+.s-head{text-align:center;margin-bottom:45px;}
+.s-tag{display:inline-block;background:linear-gradient(135deg,rgba(26,86,219,.1),rgba(56,189,248,.1));border:1px solid rgba(26,86,219,.2);color:var(--blue);font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 15px;border-radius:50px;margin-bottom:12px;}
+.s-title{font-family:var(--fh);font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;color:var(--navy);margin-bottom:8px;}
+.s-sub{color:var(--muted);font-size:.9rem;max-width:460px;margin:0 auto;line-height:1.6;}
+
+/* NEWS */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;}
+.nc{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s;cursor:pointer;}
+.nc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.nc-thumb{height:190px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;overflow:hidden;}
+.nc-date{position:absolute;bottom:10px;left:10px;background:var(--navy);color:#fff;font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:6px;}
+.nc-body{padding:18px;}
+.nc-cat{font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:7px;}
+.nc-title{font-family:var(--fh);font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:7px;line-height:1.35;}
+.nc-exc{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.nc-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--border);}
+.nc-auth{display:flex;align-items:center;gap:7px;font-size:.77rem;color:var(--muted);font-weight:600;}
+.adot{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));display:flex;align-items:center;justify-content:center;font-size:.75rem;}
+.nc-read{font-size:.77rem;color:var(--blue);font-weight:700;text-decoration:none;}
+
+/* GALLERY */
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.gi{border-radius:13px;overflow:hidden;aspect-ratio:4/3;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform .25s,box-shadow .25s;background:var(--border);}
+.gi:hover{transform:scale(1.03);box-shadow:var(--shadow-lg);}
+.gi img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.gi video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,31,92,.7),transparent);opacity:0;transition:.25s;display:flex;align-items:flex-end;padding:12px;}
+.gi:hover .gi-ov{opacity:1;}
+.gi-cap{color:#fff;font-size:.78rem;font-weight:700;}
+.video-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:5px;z-index:1;}
+
+/* TEACHERS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;}
+.tc{background:var(--bg);border:1px solid var(--border);border-radius:15px;padding:22px;text-align:center;transition:transform .2s,box-shadow .2s;}
+.tc:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.tav{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;border:3px solid #fff;box-shadow:var(--shadow);}
+.tname{font-family:var(--fh);font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.tsubj{font-size:.75rem;color:var(--blue);font-weight:700;letter-spacing:.4px;}
+.texp{font-size:.72rem;color:var(--muted);margin-top:5px;}
+.tphone{font-size:.72rem;color:var(--green);margin-top:4px;font-weight:700;}
+
+/* ABOUT */
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.about-img{background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:18px;height:360px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;box-shadow:var(--shadow-lg);}
+.about-desc{color:var(--muted);line-height:1.8;margin-bottom:22px;font-size:.92rem;}
+.feats{display:flex;flex-direction:column;gap:13px;}
+.feat{display:flex;align-items:flex-start;gap:12px;}
+.fi{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,rgba(26,86,219,.1),rgba(56,189,248,.1));border:1px solid rgba(26,86,219,.15);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ft h4{font-weight:800;color:var(--navy);font-size:.87rem;margin-bottom:2px;}
+.ft p{font-size:.79rem;color:var(--muted);line-height:1.5;}
+
+/* SCHEDULE */
+.stbl{width:100%;border-collapse:separate;border-spacing:0;border-radius:13px;overflow:hidden;box-shadow:var(--shadow);}
+.stbl th{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-weight:800;font-size:.82rem;padding:13px 16px;text-align:left;letter-spacing:.4px;}
+.stbl td{padding:12px 16px;font-size:.85rem;border-bottom:1px solid var(--border);}
+.stbl tr:last-child td{border-bottom:none;}
+.stbl tr:nth-child(even) td{background:var(--bg);}
+.stbl tr:hover td{background:rgba(26,86,219,.04);}
+.sb{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:6px;}
+.s1{background:rgba(16,185,129,.1);color:var(--green);}
+.s2{background:rgba(245,158,11,.1);color:var(--gold);}
+.s3{background:rgba(239,68,68,.1);color:var(--red);}
+
+/* CONTACTS */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;}
+.cc{background:#fff;border:1px solid var(--border);border-radius:15px;padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;transition:transform .2s,box-shadow .2s;}
+.cc:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.ci{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+.cl{font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.cv{font-weight:800;color:var(--navy);font-size:.9rem;}
+.cv a{color:inherit;text-decoration:none;}
+.cv a:hover{color:var(--blue);}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.mo.open{display:flex;}
+.md{background:#fff;border-radius:18px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;animation:mIn .3s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.95) translateY(16px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.md-head{background:linear-gradient(135deg,var(--navy),var(--blue));padding:22px;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:space-between;}
+.md-ht{font-family:var(--fh);font-size:1.1rem;font-weight:800;color:#fff;}
+.md-cl{background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.md-body{padding:22px;}
+.md-emoji{font-size:3.8rem;text-align:center;margin-bottom:14px;}
+.md-title{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.md-text{color:var(--muted);line-height:1.75;font-size:.9rem;}
+.md-meta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.mc{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 11px;font-size:.75rem;font-weight:700;color:var(--navy);}
+
+/* ADMIN */
+#adm{display:none;position:fixed;inset:0;background:var(--bg);z-index:500;overflow-y:auto;}
+.adm-nav{background:var(--navy);padding:0 5%;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.adm-t{font-family:var(--fh);font-weight:800;color:#fff;font-size:1rem;display:flex;align-items:center;gap:9px;}
+.adm-badge{background:var(--gold);color:var(--navy);font-size:.62rem;font-weight:900;padding:3px 7px;border-radius:5px;}
+.adm-c{padding:35px 5%;max-width:1100px;margin:0 auto;}
+.adm-tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap;}
+.atab{background:#fff;border:2px solid var(--border);color:var(--muted);font-weight:700;font-size:.82rem;padding:9px 18px;border-radius:9px;cursor:pointer;font-family:var(--fb);transition:.2s;}
+.atab.active,.atab:hover{border-color:var(--blue);color:var(--blue);background:rgba(26,86,219,.05);}
+.asec{display:none;}
+.asec.active{display:block;}
+.adm-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start;}
+.acard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow);}
+.acard-t{font-family:var(--fh);font-size:.95rem;font-weight:800;color:var(--navy);margin-bottom:18px;display:flex;align-items:center;gap:7px;}
+.fg{margin-bottom:13px;}
+.fl{display:block;font-size:.79rem;font-weight:800;color:var(--muted);margin-bottom:6px;}
+.fi2{width:100%;background:var(--bg);border:1.5px solid var(--border);color:var(--text);font-family:var(--fb);font-size:.87rem;padding:10px 13px;border-radius:9px;outline:none;transition:border-color .2s;}
+.fi2:focus{border-color:var(--blue);}
+textarea.fi2{resize:vertical;min-height:80px;}
+.erow{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px;}
+.ebtn{background:var(--bg);border:2px solid var(--border);border-radius:7px;padding:7px 9px;font-size:1.1rem;cursor:pointer;transition:.15s;}
+.ebtn.sel{border-color:var(--blue);background:rgba(26,86,219,.08);}
+.btn-add{width:100%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:var(--fh);font-weight:800;font-size:.9rem;padding:12px;border-radius:9px;border:none;cursor:pointer;margin-top:6px;transition:transform .2s;box-shadow:0 4px 14px rgba(26,86,219,.3);}
+.btn-add:hover{transform:translateY(-1px);}
+.ilist{display:flex;flex-direction:column;gap:9px;max-height:420px;overflow-y:auto;}
+.irow{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:13px;display:flex;align-items:center;gap:11px;}
+.iem{font-size:1.5rem;width:40px;text-align:center;flex-shrink:0;}
+.iin{flex:1;}
+.it{font-weight:800;font-size:.87rem;color:var(--navy);margin-bottom:2px;}
+.is{font-size:.74rem;color:var(--muted);}
+.bdel{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:var(--red);font-size:.75rem;font-weight:800;padding:5px 10px;border-radius:7px;cursor:pointer;font-family:var(--fb);transition:.2s;flex-shrink:0;}
+.bdel:hover{background:rgba(239,68,68,.15);}
+
+/* UPLOAD */
+.upl{border:2px dashed var(--border);border-radius:11px;padding:20px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg);}
+.upl:hover{border-color:var(--blue);}
+.gp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;}
+.gp-item{aspect-ratio:1;border-radius:7px;overflow:hidden;position:relative;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.gp-item img,.gp-item video{width:100%;height:100%;object-fit:cover;}
+.pdel{position:absolute;top:3px;right:3px;background:rgba(239,68,68,.85);color:#fff;border:none;border-radius:4px;width:20px;height:20px;cursor:pointer;font-size:.65rem;display:flex;align-items:center;justify-content:center;}
+
+/* SITE SETTINGS */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+
+/* LOGIN */
+.lo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;}
+.lo.open{display:flex;}
+.lb{background:#fff;border-radius:18px;padding:34px;width:100%;max-width:350px;animation:mIn .3s ease;box-shadow:var(--shadow-lg);}
+.lb-logo{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;font-family:var(--fh);margin:0 auto 14px;}
+.lb-t{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--navy);text-align:center;margin-bottom:3px;}
+.lb-s{font-size:.8rem;color:var(--muted);text-align:center;margin-bottom:22px;}
+.btn-li{width:100%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:var(--fh);font-weight:800;font-size:.92rem;padding:12px;border-radius:9px;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(26,86,219,.3);transition:transform .2s;}
+.btn-li:hover{transform:translateY(-1px);}
+.btn-lc{width:100%;background:transparent;border:none;color:var(--muted);cursor:pointer;font-family:var(--fb);font-size:.82rem;padding:9px;margin-top:7px;}
+
+/* FLOAT */
+.fadm{position:fixed;bottom:22px;right:22px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:var(--fb);font-weight:800;font-size:.78rem;padding:11px 17px;border-radius:50px;border:none;cursor:pointer;z-index:200;box-shadow:0 4px 20px rgba(10,31,92,.3);transition:transform .2s;}
+.fadm:hover{transform:translateY(-2px);}
+
+/* TOAST */
+.toast{position:fixed;bottom:75px;right:22px;color:#fff;font-weight:800;font-size:.85rem;padding:12px 18px;border-radius:11px;z-index:2000;transform:translateY(100px);opacity:0;transition:.35s ease;box-shadow:0 8px 30px rgba(0,0,0,.2);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.7);padding:45px 5% 22px;}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:36px;flex-wrap:wrap;}
+.fl2{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.fl2-box{width:40px;height:40px;border-radius:9px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff;font-family:var(--fh);}
+.fl2-name{font-family:var(--fh);font-size:.95rem;font-weight:800;color:#fff;}
+.fd{font-size:.8rem;line-height:1.7;max-width:240px;}
+.fc h4{font-family:var(--fh);font-size:.87rem;font-weight:800;color:#fff;margin-bottom:12px;}
+.fc ul{list-style:none;}
+.fc li{margin-bottom:8px;}
+.fc a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.fc a:hover{color:#fff;}
+.fb2{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:.75rem;flex-wrap:wrap;gap:9px;}
+.srow{display:flex;gap:7px;}
+.sbtn{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.85rem;transition:.2s;}
+.sbtn:hover{background:rgba(255,255,255,.2);color:#fff;}
+
+/* FADE */
+.fu{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease;}
+.fu.v{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;}.hero-stats{flex-direction:row;}.about-g{grid-template-columns:1fr;}.ft-top{grid-template-columns:1fr 1fr;}.adm-grid{grid-template-columns:1fr;}.settings-grid{grid-template-columns:1fr;}}
+@media(max-width:640px){.nav-links{display:none;}.nav-links.open{display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:14px 5%;gap:3px;box-shadow:var(--shadow);}.burger{display:flex;}.hero-stats{display:grid;grid-template-columns:1fr 1fr;}.ft-top{grid-template-columns:1fr;}}
+select.fi2{appearance:none;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-l">
+    <span id="tb-city">📍 Xo'jayli tumani | Xojeli rayoni</span>
+    <span id="tb-hours">🕗 Dush–Shan: 8:00–18:00</span>
+  </div>
+  <div style="display:flex;gap:9px;">
+    <a href="#" id="tb-tg">✈️</a>
+    <a href="#" id="tb-yt">📺</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-w">
+    <div class="logo-em">10</div>
+    <div>
+      <div class="logo-name" id="site-name">10-Mektep</div>
+      <div class="logo-sub" id="site-sub">Xo'jayli tumani • Qoraqalpog'iston</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">🏠 Bas bet / Bosh sahifa</a></li>
+    <li><a href="#news-s">📰 Xabarlar</a></li>
+    <li><a href="#gal-s">📷 Foto/Video</a></li>
+    <li><a href="#teach-s">👨‍🏫 Mug'allimler</a></li>
+    <li><a href="#sched-s">📅 Sabaqliq</a></li>
+    <li><a href="#contact-s">📞 Baylanıs</a></li>
+  </ul>
+  <button class="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <div>
+      <div class="hero-badge">🏫 Rasmiy sayt • 2025</div>
+      <h1 id="hero-title">Xo'jayli <span>10-Mektep</span><br/>— Keleshek usında!</h1>
+      <p id="hero-desc">Bilim, tarbiya hám zámanagóy ta'lim — barlıǵı bir jerde. Oqıwshılarımız menen birge rawajlanamız, keleshekti birge quramız.</p>
+      <div class="hero-btns">
+        <a href="#news-s" class="btn-hp">📰 Xabarlar / Yangiliklar</a>
+        <a href="#teach-s" class="btn-hs">Mug'allimler →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" id="cs1">0</div><div class="hstat-l">Oqıwshı / O'quvchi</div></div>
+      <div class="hstat"><div class="hstat-n" id="cs2">0</div><div class="hstat-l">Mug'allim / O'qituvchi</div></div>
+      <div class="hstat"><div class="hstat-n" id="cs3">0</div><div class="hstat-l">Jıllıq / Yillik</div></div>
+      <div class="hstat"><div class="hstat-n" id="cs4">0%</div><div class="hstat-l">Bitiriwshiler / Bitiruvchilar</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news-s" style="background:#fff;">
+  <div class="s-head fu">
+    <div class="s-tag">📰 Xabarlar / Yangiliklar</div>
+    <div class="s-title">Mektep Xabarlari</div>
+    <div class="s-sub">Mekteptegi eń soñǵı tádbırler, jetiskenlikler hám maqsetli xabarlar</div>
+  </div>
+  <div class="news-grid fu" id="newsGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gal-s">
+  <div class="s-head fu">
+    <div class="s-tag">📷 Foto & Video</div>
+    <div class="s-title">Foto & Video Galereya</div>
+    <div class="s-sub">Mektep ómirinen eń gózzal sátler</div>
+  </div>
+  <div class="gal-grid fu" id="galGrid"></div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teach-s" style="background:#fff;">
+  <div class="s-head fu">
+    <div class="s-tag">👨‍🏫 Mug'allimler / O'qituvchilar</div>
+    <div class="s-title">Mug'allimler Jaması</div>
+    <div class="s-sub">Tájiyriybelı hám mehriban pedagoglar jaması</div>
+  </div>
+  <div class="tgrid fu" id="teachGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about-s">
+  <div class="about-g fu">
+    <div class="about-img">🏫</div>
+    <div>
+      <div class="s-tag" style="text-align:left;">🏅 Mektep haqqında</div>
+      <div class="s-title" style="text-align:left;margin-bottom:14px;" id="about-title">Mektebimiz tarixi</div>
+      <p class="about-desc" id="about-text">Xojeli rayonındaǵı 10-mektep jıllar dawamında mıńlaǵan oqıwshılardı ómirge tayarlab kelmekte. Zámanagóy ta'lim usılları, mehriban mug'allimler hám qolaylı ortalıq — bularınıń barlıǵı bizim kúshimiz.</p>
+      <div class="feats">
+        <div class="feat"><div class="fi">🎓</div><div class="ft"><h4>Sapali ta'lim / Sifatli ta'lim</h4><p>Mámleketlik standart tiykarında joqarı sapali ta'lim</p></div></div>
+        <div class="feat"><div class="fi">🏆</div><div class="ft"><h4>Sport hám mádeniyat</h4><p>Oqıwshılar sport hám óner salaсında da aktiv</p></div></div>
+        <div class="feat"><div class="fi">🌱</div><div class="ft"><h4>Tárbiya / Tarbiya</h4><p>Jaqsı adam bolıp jetisıw ushın zarur qádiriyatlar</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="sched-s" style="background:#fff;">
+  <div class="s-head fu">
+    <div class="s-tag">📅 Sabaqlıq / Jadval</div>
+    <div class="s-title">Sabaq Jadvali</div>
+    <div class="s-sub">Háptelik sabaq tartibi</div>
+  </div>
+  <div class="fu" style="overflow-x:auto;">
+    <table class="stbl">
+      <thead>
+        <tr>
+          <th>Kún / Kun</th>
+          <th>1-smena (8:00–13:00)</th>
+          <th>2-smena (13:30–18:00)</th>
+          <th>Jaǵday / Holat</th>
+        </tr>
+      </thead>
+      <tbody id="schedBody">
+        <tr><td>Dúysenbi / Dushanba</td><td>1–4 sinf</td><td>5–11 sinf</td><td><span class="sb s1">✅ Oqıw kúni</span></td></tr>
+        <tr><td>Seysenbi / Seshanba</td><td>1–4 sinf</td><td>5–11 sinf</td><td><span class="sb s1">✅ Oqıw kúni</span></td></tr>
+        <tr><td>Sársenbi / Chorshanba</td><td>1–4 sinf</td><td>5–11 sinf</td><td><span class="sb s1">✅ Oqıw kúni</span></td></tr>
+        <tr><td>Peysenbi / Payshanba</td><td>1–4 sinf</td><td>5–11 sinf</td><td><span class="sb s1">✅ Oqıw kúni</span></td></tr>
+        <tr><td>Juma</td><td>1–4 sinf</td><td>5–11 sinf</td><td><span class="sb s1">✅ Oqıw kúni</span></td></tr>
+        <tr><td>Senbi / Shanba</td><td>Sınıptan tıs</td><td>—</td><td><span class="sb s2">⏰ Qısqa kún</span></td></tr>
+        <tr><td>Yekshenbi / Yakshanba</td><td>—</td><td>—</td><td><span class="sb s3">🔴 Dem alıs</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contact-s">
+  <div class="s-head fu">
+    <div class="s-tag">📞 Baylanıs / Bog'lanish</div>
+    <div class="s-title">Baylanıs</div>
+    <div class="s-sub">Hárbir soraw ushın tayarmız</div>
+  </div>
+  <div class="cgrid fu" id="contactGrid">
+    <div class="cc"><div class="ci" style="background:rgba(26,86,219,.08);">📍</div><div class="cl">Manzil / Adres</div><div class="cv" id="c-addr">Xo'jayli tumani, Qoraqalpog'iston</div></div>
+    <div class="cc"><div class="ci" style="background:rgba(16,185,129,.08);">✉️</div><div class="cl">Email</div><div class="cv" id="c-email"><a href="#">info@10mektep.uz</a></div></div>
+    <div class="cc"><div class="ci" style="background:rgba(56,189,248,.08);">✈️</div><div class="cl">Telegram</div><div class="cv" id="c-tg"><a href="#">@10mektep_xojayli</a></div></div>
+    <div class="cc"><div class="ci" style="background:rgba(245,158,11,.08);">📺</div><div class="cl">YouTube</div><div class="cv" id="c-yt"><a href="#">10-Mektep kanal</a></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="fl2"><div class="fl2-box">10</div><div class="fl2-name">10-Mektep</div></div>
+      <p class="fd">Xojeli rayonınıń 10-mektep — bilim, tárbiya hám keleshek ushın isenimli tiykar.</p>
+    </div>
+    <div class="fc">
+      <h4>Betler / Sahifalar</h4>
+      <ul>
+        <li><a href="#news-s">📰 Xabarlar</a></li>
+        <li><a href="#gal-s">📷 Galereya</a></li>
+        <li><a href="#teach-s">👨‍🏫 Mug'allimler</a></li>
+        <li><a href="#sched-s">📅 Jadval</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Baylanıs</h4>
+      <ul>
+        <li><a href="#">📍 Xojeli rayoni</a></li>
+        <li><a href="#">✈️ Telegram</a></li>
+        <li><a href="#">📺 YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb2">
+    <span>© 2025 Xo'jayli 10-Mektep. Barlıq huqıqlar qorǵalǵan.</span>
+    <div class="srow">
+      <a href="#" class="sbtn">📱</a>
+      <a href="#" class="sbtn">✈️</a>
+      <a href="#" class="sbtn">📺</a>
+    </div>
+  </div>
+</footer>
+
+<!-- NEWS MODAL -->
+<div class="mo" id="nModal">
+  <div class="md">
+    <div class="md-head"><div class="md-ht">📰 Xabar / Yangilik</div><button class="md-cl" onclick="closeNM()">✕</button></div>
+    <div class="md-body">
+      <div class="md-emoji" id="mEmoji"></div>
+      <div class="md-title" id="mTitle"></div>
+      <div class="md-text" id="mText"></div>
+      <div class="md-meta" id="mMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="lo" id="loginOv">
+  <div class="lb">
+    <div class="lb-logo">10</div>
+    <div class="lb-t">Admin Kirish</div>
+    <div class="lb-s">Faqat mektep admini ushın</div>
+    <div class="fg" style="margin-bottom:14px;">
+      <label class="fl">Parol</label>
+      <input type="password" class="fi2" id="aPass" placeholder="Paroldi kiriting" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="btn-li" onclick="doLogin()">🔓 Kirish</button>
+    <button class="btn-lc" onclick="closeLogin()">Bekor qilish</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="adm">
+  <div class="adm-nav">
+    <div class="adm-t">⚙️ Admin Panel <span class="adm-badge">ADMIN</span></div>
+    <button onclick="closeAdm()" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:8px 16px;border-radius:7px;cursor:pointer;font-family:var(--fb);font-weight:700;">← Saytqa qaytıw</button>
+  </div>
+  <div class="adm-c">
+    <div class="adm-tabs">
+      <button class="atab active" onclick="swTab('news',this)">📰 Xabarlar</button>
+      <button class="atab" onclick="swTab('gallery',this)">📷 Foto/Video</button>
+      <button class="atab" onclick="swTab('teachers',this)">👨‍🏫 Mug'allimler</button>
+      <button class="atab" onclick="swTab('settings',this)">⚙️ Sayt sozlamalari</button>
+    </div>
+
+    <!-- NEWS TAB -->
+    <div class="asec active" id="tab-news">
+      <div class="adm-grid">
+        <div class="acard">
+          <div class="acard-t">➕ Yangi xabar qosıw</div>
+          <div class="fg"><label class="fl">Sarlavha / Başlıq</label><input type="text" class="fi2" id="nT" placeholder="Olimpiada g'alıbı..."/></div>
+          <div class="fg"><label class="fl">Matn / Tekst</label><textarea class="fi2" id="nTx" placeholder="Xabar matni..."></textarea></div>
+          <div class="fg"><label class="fl">Kategoriya</label><input type="text" class="fi2" id="nC" placeholder="Sport, Ta'lim, Tádbir..."/></div>
+          <div class="fg"><label class="fl">Sana / Kún</label><input type="date" class="fi2" id="nD"/></div>
+          <div class="fg">
+            <label class="fl">Emoji</label>
+            <div class="erow" id="nEr">
+              <button class="ebtn sel" onclick="pe('n',this,'🏆')">🏆</button>
+              <button class="ebtn" onclick="pe('n',this,'📚')">📚</button>
+              <button class="ebtn" onclick="pe('n',this,'⚽')">⚽</button>
+              <button class="ebtn" onclick="pe('n',this,'🎨')">🎨</button>
+              <button class="ebtn" onclick="pe('n',this,'🌸')">🌸</button>
+              <button class="ebtn" onclick="pe('n',this,'🎓')">🎓</button>
+              <button class="ebtn" onclick="pe('n',this,'🎭')">🎭</button>
+              <button class="ebtn" onclick="pe('n',this,'💻')">💻</button>
+              <button class="ebtn" onclick="pe('n',this,'🔬')">🔬</button>
+              <button class="ebtn" onclick="pe('n',this,'🌍')">🌍</button>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addNews()">➕ Qosıw / Qo'shish</button>
+        </div>
+        <div class="acard">
+          <div class="acard-t">📋 Xabarlar (<span id="nCount">0</span>)</div>
+          <div class="ilist" id="aNList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY TAB -->
+    <div class="asec" id="tab-gallery">
+      <div class="adm-grid">
+        <div class="acard">
+          <div class="acard-t">📷 Foto / 🎬 Video qosıw</div>
+          <div class="fg"><label class="fl">At / Nom</label><input type="text" class="fi2" id="gC" placeholder="Nawrız bayrami 2025..."/></div>
+          <div class="fg">
+            <label class="fl">Tur / Tur</label>
+            <select class="fi2" id="gType">
+              <option value="photo">📷 Fotosúwret / Rasm</option>
+              <option value="video">🎬 Video</option>
+              <option value="emoji">😀 Emoji (rasmsiz)</option>
+            </select>
+          </div>
+          <div id="gFileWrap">
+            <div class="fg">
+              <label class="fl">Fayl yuklang</label>
+              <div class="upl" onclick="document.getElementById('gFile').click()">
+                <div style="font-size:1.8rem;margin-bottom:6px;">📁</div>
+                <div style="font-size:.82rem;color:var(--muted);font-weight:600;">Foto yoki video tanlang<br/><small>JPG, PNG, MP4 • Max 50MB</small></div>
+              </div>
+              <input type="file" id="gFile" accept="image/*,video/*" style="display:none" onchange="prevFile(this)"/>
+              <div id="gPrev" style="margin-top:8px;display:none;border-radius:10px;overflow:hidden;max-height:160px;"></div>
+            </div>
+          </div>
+          <div id="gEmojiWrap" style="display:none;" class="fg">
+            <label class="fl">Emoji tanlang</label>
+            <div class="erow">
+              <button class="ebtn sel" onclick="pe('g',this,'🏫')">🏫</button>
+              <button class="ebtn" onclick="pe('g',this,'🎉')">🎉</button>
+              <button class="ebtn" onclick="pe('g',this,'⚽')">⚽</button>
+              <button class="ebtn" onclick="pe('g',this,'🌸')">🌸</button>
+              <button class="ebtn" onclick="pe('g',this,'📚')">📚</button>
+              <button class="ebtn" onclick="pe('g',this,'🎨')">🎨</button>
+              <button class="ebtn" onclick="pe('g',this,'🏆')">🏆</button>
+              <button class="ebtn" onclick="pe('g',this,'🎓')">🎓</button>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addGal()">➕ Qosıw</button>
+        </div>
+        <div class="acard">
+          <div class="acard-t">🖼 Medialar (<span id="gCount">0</span>)</div>
+          <div class="gp-grid" id="aGGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHERS TAB -->
+    <div class="asec" id="tab-teachers">
+      <div class="adm-grid">
+        <div class="acard">
+          <div class="acard-t">➕ Mug'allim qosıw</div>
+          <div class="fg"><label class="fl">Isim Familiya / F.I.SH</label><input type="text" class="fi2" id="tN" placeholder="Azimova Mohira Karimovna"/></div>
+          <div class="fg"><label class="fl">Pán / Fan</label><input type="text" class="fi2" id="tS" placeholder="Matematika"/></div>
+          <div class="fg"><label class="fl">Tejiriybe / Tajriba (yil)</label><input type="text" class="fi2" id="tE" placeholder="15 jıl"/></div>
+          <div class="fg"><label class="fl">Telefon nomeri (ixtiyoriy)</label><input type="tel" class="fi2" id="tP" placeholder="+998 90 000 00 00"/></div>
+          <div class="fg">
+            <label class="fl">Avatar</label>
+            <div class="erow">
+              <button class="ebtn sel" onclick="pe('t',this,'👩‍🏫')">👩‍🏫</button>
+              <button class="ebtn" onclick="pe('t',this,'👨‍🏫')">👨‍🏫</button>
+              <button class="ebtn" onclick="pe('t',this,'👩‍💼')">👩‍💼</button>
+              <button class="ebtn" onclick="pe('t',this,'👨‍💼')">👨‍💼</button>
+              <button class="ebtn" onclick="pe('t',this,'🧑‍🏫')">🧑‍🏫</button>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addTeacher()">➕ Qosıw</button>
+        </div>
+        <div class="acard">
+          <div class="acard-t">👥 Mug'allimler (<span id="tCount">0</span>)</div>
+          <div class="ilist" id="aTList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="asec" id="tab-settings">
+      <div class="settings-grid">
+        <div class="acard">
+          <div class="acard-t">🏫 Sayt ma'lumotlari</div>
+          <div class="fg"><label class="fl">Sayt nomi (hero sarlavha)</label><input type="text" class="fi2" id="sHeroT" placeholder="Xo'jayli 10-Mektep — Keleshek usında!"/></div>
+          <div class="fg"><label class="fl">Qisqa tavsif (hero)</label><textarea class="fi2" id="sHeroD" placeholder="Bilim, tarbiya..."></textarea></div>
+          <div class="fg"><label class="fl">Maktab haqida matn</label><textarea class="fi2" id="sAboutT" placeholder="Maktab tavsifi..."></textarea></div>
+          <button class="btn-add" onclick="saveSettings()">💾 Saqlash</button>
+        </div>
+        <div class="acard">
+          <div class="acard-t">📞 Aloqa ma'lumotlari</div>
+          <div class="fg"><label class="fl">Manzil / Adres</label><input type="text" class="fi2" id="sAddr" placeholder="Xo'jayli tumani..."/></div>
+          <div class="fg"><label class="fl">Email</label><input type="email" class="fi2" id="sEmail" placeholder="info@10mektep.uz"/></div>
+          <div class="fg"><label class="fl">Telegram kanal linki</label><input type="text" class="fi2" id="sTg" placeholder="@10mektep_xojayli"/></div>
+          <div class="fg"><label class="fl">YouTube kanal linki</label><input type="text" class="fi2" id="sYt" placeholder="https://youtube.com/..."/></div>
+          <div class="fg"><label class="fl">Statistika: O'quvchilar soni</label><input type="number" class="fi2" id="sSt1" placeholder="850"/></div>
+          <div class="fg"><label class="fl">Statistika: O'qituvchilar soni</label><input type="number" class="fi2" id="sSt2" placeholder="48"/></div>
+          <div class="fg"><label class="fl">Statistika: Yillik tajriba</label><input type="number" class="fi2" id="sSt3" placeholder="35"/></div>
+          <div class="fg"><label class="fl">Statistika: Bitiruvchilar %</label><input type="number" class="fi2" id="sSt4" placeholder="98"/></div>
+          <button class="btn-add" onclick="saveSettings()">💾 Saqlash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="fadm" onclick="openLogin()">⚙️ Admin</button>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════ CONFIG ══════════
+const PASS = '10-mektep xojeli';
+
+// ══════════ DATA ══════════
+const ls = k => { try{return JSON.parse(localStorage.getItem(k)||'null');}catch{return null;} };
+const ss = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+let news = ls('m10_news') || [
+  {id:1,emoji:'🏆',title:'Olimpiada g\'alıbları / Olimpiada g\'oliblari',text:'Oqıwshılarımız respublika matematika olimpiadasında 1-ornı iyeledi! Olar sharafına tantanalı marosim o\'tkaziladi.',cat:'Jetiskenlík / Yutuq',date:'2025-06-01'},
+  {id:2,emoji:'🌸',title:'Nawrız bayrami / Navro\'z bayrami',text:'Mektebimizde Nawrız bayrami shad-shodlıq penen baylandi. Oqıwshılar qosıq, biyiw hám óleñler menen bayramdi bezadi.',cat:'Tádbir / Tadbir',date:'2025-03-21'},
+  {id:3,emoji:'📚',title:'Jaña kitapxana ashıldı / Yangi kutubxona ochildi',text:'Mektebimizde zámanagóy kitapxana ashıldı. 2000 den artıq jaña kitaplar hám elektron oqıw imkaniyatları bar.',cat:'Xabar / Yangilik',date:'2025-05-15'},
+];
+let gallery = ls('m10_gal') || [
+  {id:1,type:'emoji',emoji:'🎉',caption:'Nawrız bayrami',src:null},
+  {id:2,type:'emoji',emoji:'🏆',caption:'Olimpiada g\'alıbları',src:null},
+  {id:3,type:'emoji',emoji:'📚',caption:'Kitapxana',src:null},
+  {id:4,type:'emoji',emoji:'⚽',caption:'Sport yarısı',src:null},
+  {id:5,type:'emoji',emoji:'🎨',caption:'Óner sabagı',src:null},
+  {id:6,type:'emoji',emoji:'🏫',caption:'Mektep binası',src:null},
+];
+let teachers = ls('m10_teach') || [
+  {id:1,emoji:'👩‍🏫',name:'Azimova Mohira Karimovna',subject:'Matematika',exp:'18 jıl',phone:''},
+  {id:2,emoji:'👨‍🏫',name:'Reymov Baxtiyor Aliyevich',subject:'Fizika',exp:'12 jıl',phone:''},
+  {id:3,emoji:'👩‍🏫',name:'Jumaeva Gulnora Hasanovna',subject:'O\'zbek tili',exp:'22 jıl',phone:''},
+  {id:4,emoji:'👨‍🏫',name:'Xoliqov Sardor Mirzayevich',subject:'Tarix',exp:'9 jıl',phone:''},
+  {id:5,emoji:'👩‍💼',name:'Qosimova Nilufar Axmedovna',subject:'Biologiya',exp:'15 jıl',phone:''},
+  {id:6,emoji:'👨‍💼',name:'Ataniyazov Erkin Yusupovich',subject:'Informatika',exp:'7 jıl',phone:''},
+];
+let cfg = ls('m10_cfg') || {
+  heroT:'Xo\'jayli <span>10-Mektep</span><br/>— Keleshek usında!',
+  heroD:'Bilim, tarbiya hám zámanagóy ta\'lim — barlıǵı bir jerde.',
+  aboutT:'Mektebimiz tarixi',
+  aboutTx:'Xojeli rayonındaǵı 10-mektep jıllar dawamında mıńlaǵan oqıwshılardı ómirge tayarlab kelmekte.',
+  addr:'Xo\'jayli tumani, Qoraqalpog\'iston',
+  email:'info@10mektep.uz',
+  tg:'@10mektep_xojayli',
+  yt:'10-Mektep kanal',
+  st1:850, st2:48, st3:35, st4:98
+};
+
+let sel = {n:'🏆',g:'🏫',t:'👩‍🏫'};
+let fileSrc = null; let fileType = 'photo';
+
+const BG = ['#fff9e6','#e6f0ff','#e6fff5','#fff0e6','#f5e6ff','#e6fffa'];
+
+// ══════════ COUNTERS ══════════
+function animN(el,to,sfx=''){
+  let n=0;const s=to/(1800/16);
+  const tm=setInterval(()=>{n+=s;if(n>=to){n=to;clearInterval(tm);}
+  el.textContent=Math.floor(n)+sfx;},16);
+}
+function loadStats(){
+  animN(document.getElementById('cs1'),cfg.st1,'+');
+  animN(document.getElementById('cs2'),cfg.st2,'+');
+  animN(document.getElementById('cs3'),cfg.st3,'+');
+  document.getElementById('cs4').textContent=cfg.st4+'%';
+}
+
+// ══════════ APPLY CFG ══════════
+function applyCfg(){
+  document.getElementById('hero-title').innerHTML = cfg.heroT;
+  document.getElementById('hero-desc').textContent = cfg.heroD;
+  document.getElementById('about-title').textContent = cfg.aboutT;
+  document.getElementById('about-text').textContent = cfg.aboutTx;
+  document.getElementById('c-addr').textContent = cfg.addr;
+  document.getElementById('c-email').innerHTML = `<a href="mailto:${cfg.email}">${cfg.email}</a>`;
+  document.getElementById('c-tg').innerHTML = `<a href="#">${cfg.tg}</a>`;
+  document.getElementById('c-yt').innerHTML = `<a href="${cfg.yt}" target="_blank">YouTube kanal</a>`;
+}
+
+// ══════════ NEWS ══════════
+function renderNews(){
+  document.getElementById('nCount').textContent=news.length;
+  const g=document.getElementById('newsGrid');
+  if(!news.length){g.innerHTML='<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px;">Hozircha yangilik yo\'q</p>';rAN();return;}
+  g.innerHTML=news.map((n,i)=>`
+    <div class="nc" onclick="openN(${n.id})">
+      <div class="nc-thumb" style="background:${BG[i%BG.length]};">
+        <span style="position:relative;z-index:1;">${n.emoji}</span>
+        <div class="nc-date">📅 ${n.date}</div>
+      </div>
+      <div class="nc-body">
+        <div class="nc-cat">${n.cat}</div>
+        <div class="nc-title">${n.title}</div>
+        <div class="nc-exc">${n.text.substring(0,85)}...</div>
+      </div>
+      <div class="nc-foot">
+        <div class="nc-auth"><div class="adot">🏫</div>10-Mektep</div>
+        <span class="nc-read">Oqıw →</span>
+      </div>
+    </div>`).join('');
+  rAN();
+}
+function openN(id){
+  const n=news.find(x=>x.id===id);if(!n)return;
+  document.getElementById('mEmoji').textContent=n.emoji;
+  document.getElementById('mTitle').textContent=n.title;
+  document.getElementById('mText').textContent=n.text;
+  document.getElementById('mMeta').innerHTML=`<div class="mc">📅 ${n.date}</div><div class="mc">🏷 ${n.cat}</div><div class="mc">🏫 10-Mektep</div>`;
+  document.getElementById('nModal').classList.add('open');
+}
+function closeNM(){document.getElementById('nModal').classList.remove('open');}
+document.getElementById('nModal').addEventListener('click',e=>{if(e.target===document.getElementById('nModal'))closeNM();});
+function addNews(){
+  const t=document.getElementById('nT').value.trim();
+  const tx=document.getElementById('nTx').value.trim();
+  const c=document.getElementById('nC').value.trim()||'Xabar';
+  const d=document.getElementById('nD').value||new Date().toISOString().split('T')[0];
+  if(!t||!tx){toast('❌ Sarlavha hám matn kiriting!','#ef4444');return;}
+  news.unshift({id:Date.now(),emoji:sel.n,title:t,text:tx,cat:c,date:d});
+  ss('m10_news',news);renderNews();
+  ['nT','nTx','nC','nD'].forEach(i=>document.getElementById(i).value='');
+  toast('✅ Xabar qosıldı!');
+}
+function delN(id){if(!confirm('O\'chirasizmi?'))return;news=news.filter(x=>x.id!==id);ss('m10_news',news);renderNews();}
+function rAN(){
+  document.getElementById('aNList').innerHTML=news.map(n=>`
+    <div class="irow">
+      <div class="iem">${n.emoji}</div>
+      <div class="iin"><div class="it">${n.title}</div><div class="is">${n.cat} • ${n.date}</div></div>
+      <button class="bdel" onclick="delN(${n.id})">🗑</button>
+    </div>`).join('')||'<p style="color:var(--muted);padding:14px;font-size:.82rem;">Bo\'sh</p>';
+}
+
+// ══════════ GALLERY ══════════
+function renderGal(){
+  document.getElementById('gCount').textContent=gallery.length;
+  const g=document.getElementById('galGrid');
+  if(!gallery.length){g.innerHTML='<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px;">Hozircha media yo\'q</p>';rAG();return;}
+  g.innerHTML=gallery.map((item,i)=>`
+    <div class="gi" style="background:${BG[i%BG.length]};">
+      ${item.type==='video'?`<video src="${item.src}" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video><div class="video-badge">🎬 Video</div>`
+      :item.src?`<img src="${item.src}" alt="${item.caption}"/>`
+      :`<span>${item.emoji}</span>`}
+      <div class="gi-ov"><div class="gi-cap">${item.caption}</div></div>
+    </div>`).join('');
+  rAG();
+}
+function prevFile(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    fileSrc=e.target.result;
+    const p=document.getElementById('gPrev');
+    p.style.display='block';
+    p.innerHTML=file.type.startsWith('video')
+      ?`<video src="${fileSrc}" controls style="width:100%;border-radius:9px;max-height:150px;"></video>`
+      :`<img src="${fileSrc}" style="width:100%;border-radius:9px;max-height:150px;object-fit:cover;"/>`;
+  };r.readAsDataURL(file);
+}
+document.getElementById('gType').addEventListener('change',function(){
+  const t=this.value;
+  document.getElementById('gFileWrap').style.display=t==='emoji'?'none':'block';
+  document.getElementById('gEmojiWrap').style.display=t==='emoji'?'block':'none';
+  fileSrc=null;
+  document.getElementById('gPrev').style.display='none';
+});
+function addGal(){
+  const cap=document.getElementById('gC').value.trim()||'Media';
+  const type=document.getElementById('gType').value;
+  if((type==='photo'||type==='video')&&!fileSrc){toast('❌ Fayl tanlang!','#ef4444');return;}
+  gallery.push({id:Date.now(),type,emoji:sel.g,caption:cap,src:fileSrc||null});
+  ss('m10_gal',gallery);renderGal();
+  document.getElementById('gC').value='';
+  document.getElementById('gFile').value='';
+  document.getElementById('gPrev').style.display='none';
+  fileSrc=null;
+  toast('✅ Media qosıldı!');
+}
+function delG(id){if(!confirm('O\'chirasizmi?'))return;gallery=gallery.filter(x=>x.id!==id);ss('m10_gal',gallery);renderGal();}
+function rAG(){
+  const g=document.getElementById('aGGrid');
+  g.innerHTML=gallery.map(item=>`
+    <div class="gp-item">
+      ${item.type==='video'?`<video src="${item.src}"></video>`
+      :item.src?`<img src="${item.src}"/>`
+      :`<span>${item.emoji}</span>`}
+      <button class="pdel" onclick="delG(${item.id})">✕</button>
+    </div>`).join('');
+}
+
+// ══════════ TEACHERS ══════════
+function renderTeach(){
+  document.getElementById('tCount').textContent=teachers.length;
+  const g=document.getElementById('teachGrid');
+  if(!teachers.length){g.innerHTML='<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px;">Hozircha o\'qituvchi yo\'q</p>';rAT();return;}
+  g.innerHTML=teachers.map(t=>`
+    <div class="tc">
+      <div class="tav">${t.emoji}</div>
+      <div class="tname">${t.name}</div>
+      <div class="tsubj">${t.subject}</div>
+      <div class="texp">Tejiriybe: ${t.exp}</div>
+      ${t.phone?`<div class="tphone">📞 ${t.phone}</div>`:''}
+    </div>`).join('');
+  rAT();
+}
+function addTeacher(){
+  const n=document.getElementById('tN').value.trim();
+  const s=document.getElementById('tS').value.trim();
+  const e=document.getElementById('tE').value.trim()||'—';
+  const p=document.getElementById('tP').value.trim();
+  if(!n||!s){toast('❌ Isim hám pándi kiriting!','#ef4444');return;}
+  teachers.push({id:Date.now(),emoji:sel.t,name:n,subject:s,exp:e,phone:p});
+  ss('m10_teach',teachers);renderTeach();
+  ['tN','tS','tE','tP'].forEach(i=>document.getElementById(i).value='');
+  toast('✅ Mug\'allim qosıldı!');
+}
+function delT(id){if(!confirm('O\'chirasizmi?'))return;teachers=teachers.filter(x=>x.id!==id);ss('m10_teach',teachers);renderTeach();}
+function rAT(){
+  document.getElementById('aTList').innerHTML=teachers.map(t=>`
+    <div class="irow">
+      <div class="iem">${t.emoji}</div>
+      <div class="iin">
+        <div class="it">${t.name}</div>
+        <div class="is">${t.subject} • ${t.exp}${t.phone?' • '+t.phone:''}</div>
+      </div>
+      <button class="bdel" onclick="delT(${t.id})">🗑</button>
+    </div>`).join('')||'<p style="color:var(--muted);padding:14px;font-size:.82rem;">Bo\'sh</p>';
+}
+
+// ══════════ SETTINGS ══════════
+function loadSettingsForm(){
+  document.getElementById('sHeroT').value = cfg.heroT.replace(/<[^>]+>/g,'').replace('<br/>','');
+  document.getElementById('sHeroD').value = cfg.heroD;
+  document.getElementById('sAboutT').value = cfg.aboutTx;
+  document.getElementById('sAddr').value = cfg.addr;
+  document.getElementById('sEmail').value = cfg.email;
+  document.getElementById('sTg').value = cfg.tg;
+  document.getElementById('sYt').value = cfg.yt;
+  document.getElementById('sSt1').value = cfg.st1;
+  document.getElementById('sSt2').value = cfg.st2;
+  document.getElementById('sSt3').value = cfg.st3;
+  document.getElementById('sSt4').value = cfg.st4;
+}
+function saveSettings(){
+  const heroRaw = document.getElementById('sHeroT').value.trim();
+  cfg.heroT = heroRaw;
+  cfg.heroD = document.getElementById('sHeroD').value.trim() || cfg.heroD;
+  cfg.aboutTx = document.getElementById('sAboutT').value.trim() || cfg.aboutTx;
+  cfg.addr = document.getElementById('sAddr').value.trim() || cfg.addr;
+  cfg.email = document.getElementById('sEmail').value.trim() || cfg.email;
+  cfg.tg = document.getElementById('sTg').value.trim() || cfg.tg;
+  cfg.yt = document.getElementById('sYt').value.trim() || cfg.yt;
+  cfg.st1 = parseInt(document.getElementById('sSt1').value)||cfg.st1;
+  cfg.st2 = parseInt(document.getElementById('sSt2').value)||cfg.st2;
+  cfg.st3 = parseInt(document.getElementById('sSt3').value)||cfg.st3;
+  cfg.st4 = parseInt(document.getElementById('sSt4').value)||cfg.st4;
+  ss('m10_cfg',cfg);
+  applyCfg();
+  toast('✅ Sozlamalar saqlandi!');
+}
+
+// ══════════ EMOJI PICKER ══════════
+function pe(type,el,emoji){
+  el.closest('.erow').querySelectorAll('.ebtn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');sel[type]=emoji;
+}
+
+// ══════════ AUTH ══════════
+function openLogin(){document.getElementById('loginOv').classList.add('open');}
+function closeLogin(){document.getElementById('loginOv').classList.remove('open');document.getElementById('aPass').value='';}
+document.getElementById('loginOv').addEventListener('click',e=>{if(e.target===document.getElementById('loginOv'))closeLogin();});
+function doLogin(){
+  if(document.getElementById('aPass').value===PASS){closeLogin();openAdm();}
+  else toast('❌ Noto\'g\'ri parol!','#ef4444');
+}
+function openAdm(){document.getElementById('adm').style.display='block';document.body.style.overflow='hidden';loadSettingsForm();}
+function closeAdm(){document.getElementById('adm').style.display='none';document.body.style.overflow='';}
+
+// ══════════ TABS ══════════
+function swTab(name,btn){
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+// ══════════ TOAST ══════════
+function toast(msg,color='#10b981'){
+  const t=document.getElementById('toast');t.textContent=msg;t.style.background=color;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ══════════ NAV ══════════
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+
+// ══════════ SCROLL ANIM ══════════
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v');});},{threshold:.08});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+// ══════════ INIT ══════════
+applyCfg();
+renderNews();
+renderGal();
+renderTeach();
+window.addEventListener('load', loadStats);
+</script>
+</body>
+</html>
